@@ -1,46 +1,50 @@
-# AWIP: Adaptive Workflow Intelligence Platform 🚀
+# AWIP · Adaptive Workflow Intelligence Platform
 
-<div align="center">
-  <p><strong>Intelligent automation for the machine learning lifecycle.</strong></p>
-  <p>Accelerating dataset understanding, workflow recommendation, and model benchmarking.</p>
-</div>
+AWIP automates repetitive ML workflow steps so you can profile a CSV, compare models and inspect predictions.
+Export the selected workflow as a Jupyter notebook or a FastAPI starter.
 
-<br />
+## Install
 
-## 🔗 Live Demo
-**Try it yourself:** [AWIP Live Platform](https://adaptive-workflow-intelligence-plat-kappa.vercel.app/)
+Use Python 3.12 and Node.js 22 with npm. The backend imports `google-genai` even when running without an API key.
 
-## 🛑 Problem
+```bash
+git clone https://github.com/Akshat1322/awip.git
+cd awip
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt google-genai
+npm --prefix frontend ci
+```
+
+On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`.
+
+## Usage
+
+[Open the hosted dashboard](https://adaptive-workflow-intelligence-plat-kappa.vercel.app/) or launch the backend in the activated environment. Optionally set `GEMINI_API_KEY` in the backend environment for Gemini explanations.
+
+```bash
+cd backend
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+From a second terminal in the repository root, run `npm --prefix frontend run dev`. Open [the dashboard](http://localhost:3000) and upload a CSV. Next.js forwards local API requests to port 8000.
+
+### Problem
+
 Machine learning workflows involve repetitive, highly-technical boilerplate: cleaning missing data, encoding categorical variables, scaling features, tuning hyperparameters, and evaluating metrics. Data scientists spend hours on these routine tasks before generating actual insights.
 
-## 💡 Solution
+### Workflow
+
 **AWIP assists and automates large parts of the data science process.** When you upload a dataset, AWIP immediately provides:
 
 1. **Dataset Understanding:** Automatically detects data quality issues and statistical properties.
 2. **Workflow Recommendation:** Selects intelligent preprocessing steps and feature engineering tailored to your data.
-3. **Model Benchmarking:** Trains and evaluates state-of-the-art models (XGBoost, LightGBM, RandomForest) to find the best performer.
-4. **Decision Explainability:** Uses SHAP values and Google Gemini to explain *why* the winning model made its decisions.
+3. **Model Benchmarking:** Trains and evaluates candidate models (XGBoost, LightGBM, RandomForest) to find the best performer.
+4. **Decision Explainability:** Uses SHAP values and optional Google Gemini explanations to explain *why* the winning model made its decisions.
 
 Finally, it packages the winning workflow into an executable **Jupyter Notebook** and a **FastAPI deployment starter package** so you can seamlessly transition from experimentation to engineering.
 
-## 💻 GitHub
-The complete source code is available here: [GitHub Repository](https://github.com/Akshat1322/-Adaptive-Workflow-Intelligence-Platform)
-
----
-
-## 📸 Platform Interface
-
-<div align="center">
-  <img src="docs/dashboard.png" alt="Upload Dashboard" width="800" style="border-radius: 8px; margin-bottom: 20px;" />
-  <br />
-  <img src="docs/overview.png" alt="Experiment Overview" width="800" style="border-radius: 8px; margin-bottom: 20px;" />
-  <br />
-  <img src="docs/results.png" alt="Model Results" width="800" style="border-radius: 8px;" />
-</div>
-
----
-
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 graph TD
@@ -50,23 +54,46 @@ graph TD
     D --> E(Evaluation Agent: Metrics)
     E --> F(Explainability Agent: SHAP Values)
     F --> G(Reporting Agent: Gemini LLM Insights)
-    
+
     A -.-> H((Knowledge Base: SQLite))
     H -.-> D
 ```
 
-## 🛠️ Tech Stack
+### Tech stack
 
 <div align="center">
   <img src="https://img.shields.io/badge/Python-3.12+-blue.svg?style=for-the-badge" alt="Python Version" />
-  <img src="https://img.shields.io/badge/Next.js-14-black.svg?style=for-the-badge" alt="Next.js Version" />
+  <img src="https://img.shields.io/badge/Next.js-16-black.svg?style=for-the-badge" alt="Next.js Version" />
   <img src="https://img.shields.io/badge/Google_Gemini-GenAI-orange.svg?style=for-the-badge" alt="AI Frameworks" />
 </div>
 
 <br />
 
-- **Frontend:** Next.js 14, React, TailwindCSS, Zustand (Hosted on Vercel)
+- **Frontend:** Next.js 16, React, TailwindCSS, Zustand (Hosted on Vercel)
 - **Backend:** FastAPI, Uvicorn, Python 3.12 (Hosted on Render)
 - **Machine Learning:** Scikit-Learn, XGBoost, LightGBM, Pandas, Numpy
 - **Generative AI:** Google Gemini GenAI SDK (`google-genai`)
 - **Persistence:** SQLite via SQLAlchemy
+
+## Tests
+
+No automated test suite is checked in. With the backend running, check its status and lint the frontend from the repository root.
+
+```bash
+curl -fsS http://127.0.0.1:8000/api/status
+npm --prefix frontend run lint
+```
+
+Expect `backend` to be `running`. For a manual check, upload a small labeled CSV, inspect its data quality report, select a target and run the workflow. Review the model metrics and check that the exported notebook opens.
+
+## Screenshots
+
+<div align="center">
+  <img src="docs/dashboard.png" alt="Upload Dashboard" width="800" style="border-radius: 8px; margin-bottom: 20px;" />
+  <br />
+  <img src="docs/overview.png" alt="Experiment Overview" width="800" style="border-radius: 8px; margin-bottom: 20px;" />
+  <br />
+  <img src="docs/results.png" alt="Model Results" width="800" style="border-radius: 8px;" />
+</div>
+
+[Source](https://github.com/Akshat1322/awip) · [MIT license](LICENSE)
